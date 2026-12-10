@@ -1,4 +1,18 @@
+# Small illustrative rows for the example prediction flow.
 example:
   model: example-model
   benchmark: biology
   outcomes: [1, 1, 0, 1]
+
+# Synthetic observations for the offline baseline-evaluation pipeline.
+# Replace them with data permitted by the official competition protocol.
+observations:
+  - model_id: example-model
+    benchmark_id: biology
+    correct: 1
+  - model_id: example-model
+    benchmark_id: biology
+    correct: 1
+  - model_id: example-model
+    benchmark_id: biology
+    correct: 0
