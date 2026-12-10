@@ -1,0 +1,4 @@
+example:
+  model: example-model
+  benchmark: biology
+  outcomes: [1, 1, 0, 1]
