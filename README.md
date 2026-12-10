@@ -14,7 +14,9 @@ Imagine an AI answered seven out of ten biology questions correctly. Given what 
 
 This Kedro project includes a Beta-Binomial probability predictor and a leave-one-out scoring flow. The prior pulls estimates based on very few answers toward 50%, reducing overconfidence. A synthetic example is provided so the flow has an understandable starting point.
 
-This is a learning baseline. It is not a full reproduction of the competition's online evaluation protocol.
+The competition scores Brier at several label budgets (0, 1, 3, 7, 15 and 31 revealed answers) and combines them into one area-under-the-learning-curve number. `kedro run --pipeline=budget_comparison` approximates that on synthetic data and compares the Beta-Binomial predictor with a constant 0.5 and the plain empirical mean (the official baseline's behaviour). `submission/build_zip.py` packages the predictor as the `model.py` entry the official baseline repository describes.
+
+This is a learning baseline. It is not the official evaluator, and nothing here has been run, so no score is claimed.
 
 ## Published participant solution and sources
 
@@ -22,7 +24,8 @@ The [ProbityX submission](https://github.com/omuili/probityx-aims-2026) describe
 
 - [Official competition](https://competition.measurementdb.org/)
 - [Official baseline predictors](https://github.com/aims-foundations/paiec_baseline)
+- Attribution and licenses: [NOTICE.md](NOTICE.md)
 
 ## Run
 
-Install the Kedro project, then run `kedro run` for the one-row example or `kedro run --pipeline=baseline_evaluation` for the synthetic leave-one-out example. Read [implementation details](docs/implementation.md) before substituting official data.
+Install the Kedro project, then run `kedro run` for the one-row example, `kedro run --pipeline=baseline_evaluation` for the leave-one-out example, or `kedro run --pipeline=budget_comparison` for the budget comparison. Read [implementation details](docs/implementation.md) before substituting official data.

@@ -16,3 +16,12 @@ observations:
   - model_id: example-model
     benchmark_id: biology
     correct: 0
+
+# Synthetic data for the learning-curve comparison (budgets 0, 1, 3, 7, 15, 31).
+# 80 items per pair gives 40 acquisition items, enough to reveal 31 labels.
+synthetic:
+  models: 2
+  benchmarks: 2
+  items: 80
+  seed: 0
+  min_items: 80

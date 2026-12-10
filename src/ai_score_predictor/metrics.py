@@ -52,3 +52,19 @@ def probability_report(probabilities, outcomes, bins=10):
         "expected_calibration_error": expected_calibration_error(ps, ys, bins=bins),
         "ece_bins": bins,
     }
+
+
+# The competition scores Brier at nested label budgets and combines them into an area
+# under the learning curve (ALC). Definition as described by the public ProbityX code
+# and the organizers' description: trapezoid area of Brier against log2(n + 1),
+# normalised by the axis width, which gives these fixed weights.
+BUDGETS = (0, 1, 3, 7, 15, 31)
+ALC_WEIGHTS = {0: 0.1, 1: 0.2, 3: 0.2, 7: 0.2, 15: 0.2, 31: 0.1}
+
+
+def area_under_learning_curve(score_by_budget):
+    """Weighted combination of one score per budget; lower Brier is better."""
+    missing = [b for b in BUDGETS if b not in score_by_budget]
+    if missing:
+        raise ValueError(f"Missing budgets: {missing}")
+    return sum(ALC_WEIGHTS[b] * float(score_by_budget[b]) for b in BUDGETS)
