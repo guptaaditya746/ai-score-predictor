@@ -10,15 +10,19 @@ The Predictive AI Evaluation Competition asks participants to estimate the chanc
 
 Imagine an AI answered seven out of ten biology questions correctly. Given what we know about the model and a new question, how likely is it to answer that question correctly? A useful predictor gives a probability, such as 70%, rather than pretending certainty.
 
-## Published participant solution
+## Baseline
 
-[ProbityX submission](https://github.com/omuili/probityx-aims-2026) uses a statistical approach called Beta-Binomial shrinkage. Its final ranking is not verified.
+This Kedro project includes a Beta-Binomial probability predictor and a leave-one-out scoring flow. The prior pulls estimates based on very few answers toward 50%, reducing overconfidence. A synthetic example is provided so the flow has an understandable starting point.
 
-## Sources
+This is a learning baseline. It is not a full reproduction of the competition's online evaluation protocol.
+
+## Published participant solution and sources
+
+The [ProbityX submission](https://github.com/omuili/probityx-aims-2026) describes the Beta-Binomial approach. Its public repository uses the MIT License; the adapted predictor retains its source and license notice.
 
 - [Official competition](https://competition.measurementdb.org/)
 - [Official baseline predictors](https://github.com/aims-foundations/paiec_baseline)
 
-## Status
+## Run
 
-An initial learning baseline is included. See [implementation details](docs/implementation.md) for what it does and what remains unfinished.
+Install the Kedro project, then run `kedro run` for the one-row example or `kedro run --pipeline=baseline_evaluation` for the synthetic leave-one-out example. Read [implementation details](docs/implementation.md) before substituting official data.
