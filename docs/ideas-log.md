@@ -6,12 +6,15 @@ comparison so the baseline stays a baseline.
 ## Tried: worked
 | Idea | Result | Note |
 | --- | --- | --- |
+| Beta-Binomial vs constant 0.5 and empirical mean, synthetic sweep (20 seeds each) | Wins 13-20 of 20 seeds in every size; ALC about 0.233-0.242 vs 0.250 (constant) and 0.27-0.29 (empirical mean) | Synthetic data only; says nothing about real AI systems. The larger the grid, the more often it wins (8x4: 19-20 of 20). |
+| Idea | Result | Note |
+| --- | --- | --- |
 | Beta-Binomial with a prior | Beats the unsmoothed empirical mean on synthetic data | Synthetic only. |
 
 ## Tried: did not work (and why)
 | Idea | Result | Why |
 | --- | --- | --- |
-| Beta-Binomial vs constant 0.5 | Did not win on one tiny synthetic run (0.2715 vs 0.2500) | 4 pairs, success rates in 0.15-0.85: a coin flip is a strong guess there. A 3-seed sweep was mixed. Says nothing about real systems. |
+| Beta-Binomial vs constant 0.5 on one tiny synthetic run (4 pairs, seed 0) | 0.2715 vs 0.2500 (lost) | A single small draw; the 20-seed sweep above shows it usually wins. Lesson: never judge from one seed. |
 
 ## To try
 - Hierarchical Rasch-style shrinkage plus an LLM item-difficulty estimate
