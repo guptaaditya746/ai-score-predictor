@@ -31,3 +31,11 @@ comparison so the baseline stays a baseline.
   audit, **not checked by us**. Its 0.1765 platform number is not comparable with LOBO.
 - Plan: add an item-difficulty arm as a *separate* comparison, evaluated per budget under one
   fixed split; keep this baseline unchanged.
+
+## Working rules (decided 2026-12-11)
+- These repos are for private learning, so licences do not block *local* experiments:
+  third-party adapters, datasets and published methods may be used on the user's machine.
+- Attribution is still kept for anything reused.
+- The repos are public, so third-party code, weights and data are **not committed**; scripts
+  download them at run time. Results built on borrowed or contaminated parts are labelled
+  as learning experiments, never as leaderboard-style numbers.
