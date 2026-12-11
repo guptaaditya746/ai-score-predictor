@@ -19,3 +19,15 @@ comparison so the baseline stays a baseline.
 - A separate cold-start model for budget 0, blended toward observed labels at larger budgets.
 - Calibration (isotonic/Platt) checked per budget, since the score is Brier.
 - Report every budget (0, 1, 3, 7, 15, 31) separately, not just the combined score.
+
+## Research notes (checked 2026-12-11)
+- Paper: Patel, Wang, Ahn, Papalexakis, "Predicting LLM Benchmark Performance from Few Labels:
+  LLM-Rated Item Difficulty and Hierarchical Shrinkage for Cold-Start Evaluation",
+  arXiv:2612.00540 (verified the page exists). Its abstract compares against a
+  **hierarchical-mean** baseline (0.194 vs 0.229 ALC; budget-0 Brier 0.245 -> 0.221), **not**
+  against Beta-Binomial. Do not describe it as beating Beta-Binomial.
+- Participant repo `veseluhha/paiec-2026` (hierarchical Rasch + zero-shot LLM difficulty
+  judge; local LOBO ALC 0.2057 vs 0.2131 for its NumPy version). Reported by an outside
+  audit, **not checked by us**. Its 0.1765 platform number is not comparable with LOBO.
+- Plan: add an item-difficulty arm as a *separate* comparison, evaluated per budget under one
+  fixed split; keep this baseline unchanged.
