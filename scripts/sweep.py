@@ -30,6 +30,7 @@ def main():
         for items in (80, 160, 400):
             wins = {name: 0 for name in PREDICTORS}
             totals = {name: 0.0 for name in PREDICTORS}
+            per_seed = {name: [] for name in PREDICTORS}
             for seed in range(args.seeds):
                 rows = make_synthetic_rows(models=models, benchmarks=benchmarks, items=items, seed=seed)
                 scored = compare_predictors(rows, PREDICTORS, seed=seed, min_items=items)
@@ -37,8 +38,10 @@ def main():
                 wins[min(alc, key=alc.get)] += 1
                 for name, value in alc.items():
                     totals[name] += value
+                    per_seed[name].append(value)
             row = {"models": models, "benchmarks": benchmarks, "items": items, "seeds": args.seeds,
-                   "mean_alc_brier": {n: totals[n] / args.seeds for n in PREDICTORS}, "wins": wins}
+                   "mean_alc_brier": {n: totals[n] / args.seeds for n in PREDICTORS}, "wins": wins,
+                   "per_seed_alc_brier": per_seed}
             results.append(row)
             cells = "  ".join(f"{n}={row['mean_alc_brier'][n]:.4f}(wins {wins[n]})" for n in PREDICTORS)
             print(f"models={models} benchmarks={benchmarks} items={items}: {cells}", flush=True)

@@ -42,3 +42,6 @@ comparison so the baseline stays a baseline.
 - The repos are public, so third-party code, weights and data are **not committed**; scripts
   download them at run time. Results built on borrowed or contaminated parts are labelled
   as learning experiments, never as leaderboard-style numbers.
+
+## Figures (2026-12-11)
+- README now shows the synthetic budget sweep with 95% intervals over 20 seeds (`docs/figures/budget_sweep.png`). Beta-Binomial lowest in all nine set-ups, wins 13-20 of 20 seeds. Synthetic only.

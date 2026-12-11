@@ -16,7 +16,13 @@ This Kedro project includes a Beta-Binomial probability predictor and a leave-on
 
 The competition scores Brier at several label budgets (0, 1, 3, 7, 15 and 31 revealed answers) and combines them into one area-under-the-learning-curve number. `kedro run --pipeline=budget_comparison` approximates that on synthetic data and compares the Beta-Binomial predictor with a constant 0.5 and the plain empirical mean (the official baseline's behaviour). `submission/build_zip.py` packages the predictor as the `model.py` entry the official baseline repository describes.
 
-This is a learning baseline. It is not the official evaluator, and nothing here has been run, so no score is claimed.
+This is a learning baseline. It is not the official evaluator, and it has only been run on synthetic data, so no competition score is claimed.
+
+## Synthetic budget sweep
+
+![Mean ALC Brier against items per benchmark for constant 0.5, the empirical mean and the Beta-Binomial predictor, in three synthetic set-ups](docs/figures/budget_sweep.png)
+
+On synthetic data only (hidden success rates drawn from 0.15 to 0.85, 20 seeds per point), the Beta-Binomial predictor has the lowest mean ALC Brier in all nine set-ups: about 0.233 to 0.242, against 0.250 for a constant 0.5 and 0.272 to 0.293 for the plain empirical mean. It wins 13 to 20 of the 20 seeds. The gap is widest and steadiest with more models and benchmarks. This shows how the predictors behave under the offline protocol; it says nothing about real AI systems. Re-draw with `python scripts/sweep.py --out sweep.json` and `cluster/plot_results.py` in the physics-through-ai-eyes repository.
 
 ## Published participant solution and sources
 
