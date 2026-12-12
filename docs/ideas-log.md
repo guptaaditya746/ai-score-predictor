@@ -68,3 +68,20 @@ comparison so the baseline stays a baseline.
 - `score_temper` tested nonlinear probability averaging. Gaussian posterior quadrature vs plug-in logits passed narrowly, +0.00045 [0.00004, 0.00087]. This is an oracle-noise instrument study using continuous readings, outside the binary response setting.
 
 These are simulations. Next test misspecified latent rank or response missingness.
+
+## R5 • 2026-12-12 • real replay implemented, fixtures only
+
+R4 factors, design and temper are **estimator demo (synthetic)**. R5 uses
+complete peer blocks from score_replay. No synthetic fallback. First four
+comparisons need a positive 99.375% paired benchmark interval on Brier ALC
+reduction against both comparator and empirical. Fewer than ten eligible
+benchmarks is inconclusive. The shared-peer condition limits generalisation.
+
+- `score_completion` tests whether residual rank-two structure improves on peer means.
+- `score_active` tests whether D-optimal acquisition beats random for the identical predictor.
+- `score_rasch` tests whether peer difficulty with a pooled Gaussian ability prior beats m=2 shrinkage.
+- `score_integrate` tests posterior integration vs a grid mode under binary observations.
+- `score_reliability` decomposes both Briers at budget 7. Fail if the adjusted lower
+  bound on reliability reduction from m=2 vs empirical is nonpositive.
+
+R6 can study sparse peer coverage. Keep the local response cache private.

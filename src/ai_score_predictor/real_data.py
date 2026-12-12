@@ -23,6 +23,7 @@ Methods
 """
 import json
 import math
+import os
 import pathlib
 import random
 import time
@@ -31,7 +32,7 @@ import numpy as np
 
 from .metrics import ALC_WEIGHTS, BUDGETS
 
-REPO = "measurement-db/measurement-db"
+REPO = os.environ.get("MEASUREMENT_DB_REPO", "measurement-db/measurement-db")
 SUBJECT_COLUMNS = ("subject_id", "subject", "model_id", "model", "model_name", "system_id")
 ITEM_COLUMNS = ("item_id", "item", "question_id", "example_id", "sample_id", "instance_id")
 SCORE_COLUMNS = ("correct", "is_correct", "score", "outcome", "label", "response", "value", "result")
@@ -312,13 +313,21 @@ def run(out, rows=None, cache=None, limit=None, columns=None, with_item_offset=T
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
     notes = {}
-    if rows is None:
+    real_input = rows is None
+    if real_input:
+        (out / "r5_pairs.npz").unlink(missing_ok=True)
         rows, notes = load_measurement_db(cache, limit, columns)
     pairs = build_pairs(rows, seed)
     print(f"{C['step']}▶ {len(rows)} labels → {len(pairs)} (subject, benchmark) pairs with ≥ {2 * max(BUDGETS)} items, "
           f"{len({p['benchmark'] for p in pairs})} benchmarks, {len({p['subject'] for p in pairs})} subjects{C['off']}")
     if not pairs:
         raise SystemExit("no usable pairs")
+    if real_input:
+        from .r5 import cache_pairs
+        try:
+            cache_pairs(pairs, out / "r5_pairs.npz")
+        except Exception as error:
+            print("R5 cache unavailable", type(error).__name__)
     per_benchmark = replay(pairs, with_item_offset)
     summary = summarise(per_benchmark)
     print_summary(summary)
