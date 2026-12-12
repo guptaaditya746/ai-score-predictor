@@ -85,3 +85,17 @@ benchmarks is inconclusive. The shared-peer condition limits generalisation.
   bound on reliability reduction from m=2 vs empirical is nonpositive.
 
 R6 can study sparse peer coverage. Keep the local response cache private.
+
+## R6 • 2026-12-12 • local dependence and peer homophily
+
+The CPU dry run fed `score_replay` a fake measurement-db-shaped tree (`MEASUREMENT_DB_LOCAL`,
+random Rasch responses) and all eight score stages ran; no code change was needed here beyond
+the local-tree switch.
+
+Locked before any result (10 score slots, 99.5% benchmark intervals, must also beat empirical):
+
+- `score_itemcf`: residual item-item collaborative filtering on top of the Rasch mode tests local
+  item dependence beyond one latent trait (λ = 1, untuned).
+- `score_peerweight`: a likelihood-weighted mixture of peers (20% flip noise, fixed) tests whether
+  models that answered the acquired items like the target also answer the held-out items like it
+  (model-family homophily), against uniform smoothed peer means.

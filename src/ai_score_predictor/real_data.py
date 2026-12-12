@@ -94,9 +94,14 @@ def load_measurement_db(cache=None, limit=None, columns=None, revision=None):
     import pyarrow.parquet as pq
     from huggingface_hub import snapshot_download
 
-    print(f"{C['step']}▶ downloading responses tables of {REPO} (gated: needs your accepted terms + HF_TOKEN){C['off']}")
-    root = pathlib.Path(snapshot_download(REPO, repo_type="dataset", revision=revision, cache_dir=cache,
-                                          allow_patterns=["*/formatted_tables/responses.parquet"]))
+    local = os.environ.get("MEASUREMENT_DB_LOCAL")  # CPU dry run of the cluster driver: a FAKE local tree
+    if local:
+        print(f"{C['warn']}▶ MEASUREMENT_DB_LOCAL={local}: reading a local tree, NOT the gated dataset{C['off']}")
+        root = pathlib.Path(local)
+    else:
+        print(f"{C['step']}▶ downloading responses tables of {REPO} (gated: needs your accepted terms + HF_TOKEN){C['off']}")
+        root = pathlib.Path(snapshot_download(REPO, repo_type="dataset", revision=revision, cache_dir=cache,
+                                              allow_patterns=["*/formatted_tables/responses.parquet"]))
     files = sorted(root.glob("*/formatted_tables/responses.parquet"))[: limit or None]
     rows, notes = [], {}
     for path in files:
