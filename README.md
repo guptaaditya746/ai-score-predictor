@@ -35,13 +35,13 @@ pip install -e .
 PYTHONPATH=src python -m pytest -q tests  # 32 tests, CPU only
 python scripts/sweep.py --out sweep.json  # the synthetic sweep above
 kedro run --pipeline=budget_comparison    # same comparison as a Kedro pipeline
-python scripts/replay_real.py --help      # leave-one-benchmark-out replay on measurement-db (gated)
+python scripts/replay_real.py --help      # real-data replay (measurement-db, gated)
 ```
 
 ## Layout
 
 ```
-src/ai_score_predictor/   Beta-Binomial predictor, Brier ALC metric, synthetic and real-data replay
+src/ai_score_predictor/   predictor, Brier ALC metric, synthetic and real data
 scripts/                  synthetic sweep, real-data replay
 submission/               model.py packaging for the official interface
 docs/                     figures, ideas log, research note
