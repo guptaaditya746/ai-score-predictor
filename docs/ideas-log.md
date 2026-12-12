@@ -57,3 +57,14 @@ comparison so the baseline stays a baseline.
 - Methods: constant 0.5, empirical mean, m=2 Beta-Binomial (ours), learned prior (subject macro mean on other benchmarks, strength fitted on other benchmarks), peer item offsets (needs other subjects' labels on the same items; may not exist in the real task).
 - Known-answer check (`synthetic_irt.py`, Rasch world): ranking comes out as the world implies (item offset < learned prior < m=2 < empirical); with no shared structure the item term gives nothing. Lesson from writing it: priors and peer counts must be computed once per benchmark, or the replay is quadratic.
 - Unknown until the run: measurement-db's column names (discovered by name, printed; `--columns` overrides).
+
+## Refinement R4 • 2026-12-12 • synthetic CPU results
+
+100 independent synthetic benchmarks per study. Failure means the paired
+98.33% bootstrap lower endpoint for Brier ALC reduction is at most zero.
+
+- `score_factors` tested whether residual peer factors identify a target's skills. Rank-two SVD plus ridge vs peer means failed, +0.00369 [−0.00506, 0.01272]. The first few observations can make individual fits noisy.
+- `score_design` tested whether covering different latent directions reduces that variance. D-optimal acquisition beat random with the same estimator, +0.01851 [0.01243, 0.02470].
+- `score_temper` tested nonlinear probability averaging. Gaussian posterior quadrature vs plug-in logits passed narrowly, +0.00045 [0.00004, 0.00087]. This is an oracle-noise instrument study using continuous readings, outside the binary response setting.
+
+These are simulations. Next test misspecified latent rank or response missingness.
