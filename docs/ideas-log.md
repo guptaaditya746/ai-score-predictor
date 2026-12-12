@@ -51,3 +51,9 @@ comparison so the baseline stays a baseline.
 | Idea | Outcome | Why / next |
 | --- | --- | --- |
 | Beta-Binomial vs constant vs empirical mean (synthetic sweep, 20 seeds) | BB wins 9/9 cells; empirical mean worse than constant | Confirmed on the cluster run with identical numbers. Next: real model-benchmark data, and item difficulty (arXiv 2612.00540) |
+
+## Built for run 3 (2026-12-12, CPU-tested only)
+- `real_data.py` + `scripts/replay_real.py`: leave-one-benchmark-out replay on measurement-db (gated), 50/50 acquisition/evaluation split per (subject, benchmark), budgets 0–31, Brier ALC, benchmark bootstrap against the empirical mean.
+- Methods: constant 0.5, empirical mean, m=2 Beta-Binomial (ours), learned prior (subject macro mean on other benchmarks, strength fitted on other benchmarks), peer item offsets (needs other subjects' labels on the same items; may not exist in the real task).
+- Known-answer check (`synthetic_irt.py`, Rasch world): ranking comes out as the world implies (item offset < learned prior < m=2 < empirical); with no shared structure the item term gives nothing. Lesson from writing it: priors and peer counts must be computed once per benchmark, or the replay is quadratic.
+- Unknown until the run: measurement-db's column names (discovered by name, printed; `--columns` overrides).
