@@ -18,6 +18,14 @@ The competition scores Brier at several label budgets (0, 1, 3, 7, 15 and 31 rev
 
 This is a learning baseline. It is not the official evaluator, and it has only been run on synthetic data, so no competition score is claimed.
 
+## Study conclusion
+
+**Closed (12 Dec 2026).** Beta-Binomial shrinkage beat constant 0.5 and the empirical mean in 9/9 synthetic cells. It was never tested on real data: the measurement-db replay is built and tested but was never executed.
+
+![Study conclusion: four panels of measured results](https://raw.githubusercontent.com/guptaaditya746/physics-through-ai-eyes/main/docs/figures/study_conclusion.png)
+
+Full write-up, including what run 3 was expected to show (expectations, not measurements): [STUDY_CONCLUSION.md](https://github.com/guptaaditya746/physics-through-ai-eyes/blob/main/STUDY_CONCLUSION.md).
+
 ## Results: synthetic budget sweep
 
 **Setup.** Offline protocol, synthetic ground truth: hidden per-(model, benchmark) success rates ~ U(0.15, 0.85); 3 grid sizes (2×2, 4×4, 8×4 models × benchmarks) × 3 item budgets (80, 160, 400 per benchmark); 20 seeds per cell. Metric: ALC Brier (lower is better). Predictors: constant 0.5, empirical mean, Beta-Binomial with shrinkage.

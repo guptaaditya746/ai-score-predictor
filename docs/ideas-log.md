@@ -99,3 +99,13 @@ Locked before any result (10 score slots, 99.5% benchmark intervals, must also b
 - `score_peerweight`: a likelihood-weighted mixture of peers (20% flip noise, fixed) tests whether
   models that answered the acquired items like the target also answer the held-out items like it
   (model-family homophily), against uniform smoothed peer means.
+
+
+## Study closed (2026-12-12)
+
+The study ends here. Run `20261211-201417` is the only executed GPU run; run 3 was built, unit-tested,
+dry-run on CPU and smoke-tested on a Kaggle T4, but never executed, because no GPU allocation was
+available. Its pre-registered rules stay in `cluster/NEXT_RUN_PLAN.md` (physics repo) as a ready
+protocol. What each run-3 experiment was expected to show, with the basis for each expectation, is in
+[STUDY_CONCLUSION.md](https://github.com/guptaaditya746/physics-through-ai-eyes/blob/main/STUDY_CONCLUSION.md).
+Those are expectations, not results. No result in this repo was produced without running it.
