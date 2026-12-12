@@ -1,60 +1,59 @@
-# AI Score Predictor
+<h1 align="center">AI Score Predictor</h1>
 
-## The problem
+<p align="center"><i>Predict how often an AI system will answer correctly, after seeing only a few of its answers.</i></p>
 
-Testing an AI on thousands of questions can take a lot of time and money. Can we predict whether it will answer a new question correctly after seeing only a few of its previous results?
+<p align="center"><img alt="NeurIPS 2026: PAIEC" src="https://img.shields.io/badge/NeurIPS%202026-PAIEC-4c6ef5"> <img alt="status: concluded" src="https://img.shields.io/badge/status-concluded-lightgrey"> <img alt="tests: 32 passed" src="https://img.shields.io/badge/tests-32%20passed-2ea44f"> <img alt="python: 3.10+" src="https://img.shields.io/badge/python-3.10+-3776ab"></p>
 
-The Predictive AI Evaluation Competition asks participants to estimate the chance that an AI system answers a particular task correctly. Predictors use information about the system and task, and can learn from a limited number of revealed results.
+<p align="center"><img src="docs/figures/budget_sweep.png" alt="Brier ALC against items per benchmark for three predictors in three synthetic grids" width="100%"></p>
 
-## Example
+<p align="center"><b>Four-repo study:</b> <a href="https://github.com/guptaaditya746/physics-through-ai-eyes">Physics</a> · <a href="https://github.com/guptaaditya746/math-reasoning-detective">Math</a> · <a href="https://github.com/guptaaditya746/honest-ai">Honesty</a> · <a href="https://github.com/guptaaditya746/ai-score-predictor">Score prediction</a> · <a href="https://github.com/guptaaditya746/physics-through-ai-eyes/blob/main/STUDY_CONCLUSION.md">Conclusion</a></p>
 
-Imagine an AI answered seven out of ten biology questions correctly. Given what we know about the model and a new question, how likely is it to answer that question correctly? A useful predictor gives a probability, such as 70%, rather than pretending certainty.
 
-## Baseline
+**TL;DR.** Beta-Binomial shrinkage beats a constant 0.5 and the plain empirical mean in all 9 synthetic settings.
+The empirical mean is worse than guessing 0.5. The data is synthetic only: the replay on real competition data
+is built but was never run.
 
-This Kedro project includes a Beta-Binomial probability predictor and a leave-one-out scoring flow. The prior pulls estimates based on very few answers toward 50%, reducing overconfidence. A synthetic example is provided so the flow has an understandable starting point.
+## Results
 
-The competition scores Brier at several label budgets (0, 1, 3, 7, 15 and 31 revealed answers) and combines them into one area-under-the-learning-curve number. `kedro run --pipeline=budget_comparison` approximates that on synthetic data and compares the Beta-Binomial predictor with a constant 0.5 and the plain empirical mean (the official baseline's behaviour). `submission/build_zip.py` packages the predictor as the `model.py` entry the official baseline repository describes.
+Synthetic ground truth, 20 seeds per cell, Brier ALC over budgets 0–31 (lower is better).
 
-This is a learning baseline. It is not the official evaluator, and it has only been run on synthetic data, so no competition score is claimed.
+| Grid (models × benchmarks) | Constant 0.5 | Empirical mean | Beta-Binomial | Beta-Binomial wins |
+| :-- | --: | --: | --: | :-: |
+| 2 × 2 | 0.250 | 0.272–0.293 | **0.232–0.242** | 13–16 of 20 |
+| 4 × 4 | 0.250 | 0.277–0.281 | **0.234–0.236** | 18–19 of 20 |
+| 8 × 4 | 0.250 | 0.278–0.282 | **0.235–0.237** | 19–20 of 20 |
 
-## Study conclusion
+- **Pooling, not items, drives the gain.** The curves are flat from 80 to 400 items per benchmark, and the win
+  grows more reliable with more cells.
+- **Real data is the open question.** Participants report about 0.03 Brier ALC over the empirical mean on
+  measurement-db; we never checked this ourselves.
 
-**Closed (12 Dec 2026).** Beta-Binomial shrinkage beat constant 0.5 and the empirical mean in 9/9 synthetic cells. It was never tested on real data: the measurement-db replay is built and tested but was never executed.
+## Quick start
 
-![Study conclusion: four panels of measured results](https://raw.githubusercontent.com/guptaaditya746/physics-through-ai-eyes/main/docs/figures/study_conclusion.png)
+```bash
+pip install -e .
+PYTHONPATH=src python -m pytest -q tests  # 32 tests, CPU only
+python scripts/sweep.py --out sweep.json  # the synthetic sweep above
+kedro run --pipeline=budget_comparison    # same comparison as a Kedro pipeline
+python scripts/replay_real.py --help      # leave-one-benchmark-out replay on measurement-db (gated)
+```
 
-Full write-up, including what run 3 was expected to show (expectations, not measurements): [STUDY_CONCLUSION.md](https://github.com/guptaaditya746/physics-through-ai-eyes/blob/main/STUDY_CONCLUSION.md).
+## Layout
 
-## Results: synthetic budget sweep
+```
+src/ai_score_predictor/   Beta-Binomial predictor, Brier ALC metric, synthetic and real-data replay
+scripts/                  synthetic sweep, real-data replay
+submission/               model.py packaging for the official interface
+docs/                     figures, ideas log, research note
+```
 
-**Setup.** Offline protocol, synthetic ground truth: hidden per-(model, benchmark) success rates ~ U(0.15, 0.85); 3 grid sizes (2×2, 4×4, 8×4 models × benchmarks) × 3 item budgets (80, 160, 400 per benchmark); 20 seeds per cell. Metric: ALC Brier (lower is better). Predictors: constant 0.5, empirical mean, Beta-Binomial with shrinkage.
+## Status
 
-| Grid | Items | Const 0.5 | Empirical mean | Beta-Binomial | BB wins |
-| --- | --- | --- | --- | --- | --- |
-| 2×2 | 80 / 160 / 400 | 0.250 | 0.272 / 0.293 / 0.273 | **0.233 / 0.242 / 0.232** | 15 / 13 / 16 of 20 |
-| 4×4 | 80 / 160 / 400 | 0.250 | 0.277 / 0.279 / 0.281 | **0.234 / 0.236 / 0.236** | 19 / 18 / 18 of 20 |
-| 8×4 | 80 / 160 / 400 | 0.250 | 0.278 / 0.282 / 0.278 | **0.235 / 0.237 / 0.235** | 20 / 19 / 20 of 20 |
+The study is closed. See the [study conclusion](https://github.com/guptaaditya746/physics-through-ai-eyes/blob/main/STUDY_CONCLUSION.md)
+and [docs/ideas-log.md](docs/ideas-log.md).
 
-![Mean ALC Brier against items per benchmark for three predictors in three synthetic grids, with 95% bands over seeds](docs/figures/budget_sweep.png)
+> Learning experiments on our own scorers and public data. Not official competition scores; not comparable to leaderboard numbers.
 
-- **Shrinkage wins in 9/9 cells**, by 0.008–0.018 Brier against the constant baseline.
-- **The naive estimator is worse than guessing.** The empirical mean loses to constant 0.5 everywhere (over-confident on few items).
-- **The win grows more reliable with grid size** (13–16/20 on 2×2 → 19–20/20 on 8×4): more cells give the prior more to pool.
-- **Flat in item budget**: 80 → 400 items barely moves any curve, so the gain comes from pooling across cells, not from more items.
-
-**Limits.** Synthetic data only; nothing here is measured on real AI systems. Related: arXiv 2612.00540 (item difficulty + hierarchical shrinkage), which compares against a hierarchical mean rather than Beta-Binomial.
-
-**Reproduce.** `python scripts/sweep.py --out sweep.json`, then `cluster/plot_results.py` in physics-through-ai-eyes. Same numbers on the cluster run 20261211-201417.
-
-## Published participant solution and sources
-
-The [ProbityX submission](https://github.com/omuili/probityx-aims-2026) describes the Beta-Binomial approach. Its public repository uses the MIT License; the adapted predictor retains its source and license notice.
-
-- [Official competition](https://competition.measurementdb.org/)
-- [Official baseline predictors](https://github.com/aims-foundations/paiec_baseline)
-- Attribution and licenses: [NOTICE.md](NOTICE.md)
-
-## Run
-
-Install the Kedro project, then run `kedro run` for the one-row example, `kedro run --pipeline=baseline_evaluation` for the leave-one-out example, or `kedro run --pipeline=budget_comparison` for the budget comparison. Read [implementation details](docs/implementation.md) before substituting official data.
+**Sources.** [PAIEC competition](https://competition.measurementdb.org/) ·
+[official baselines](https://github.com/aims-foundations/paiec_baseline) ·
+[ProbityX](https://github.com/omuili/probityx-aims-2026) (MIT, approach adapted). Attribution in [NOTICE.md](NOTICE.md).
