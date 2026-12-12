@@ -45,3 +45,9 @@ comparison so the baseline stays a baseline.
 
 ## Figures (2026-12-11)
 - README now shows the synthetic budget sweep with 95% intervals over 20 seeds (`docs/figures/budget_sweep.png`). Beta-Binomial lowest in all nine set-ups, wins 13-20 of 20 seeds. Synthetic only.
+
+## 2026-12-12
+
+| Idea | Outcome | Why / next |
+| --- | --- | --- |
+| Beta-Binomial vs constant vs empirical mean (synthetic sweep, 20 seeds) | BB wins 9/9 cells; empirical mean worse than constant | Confirmed on the cluster run with identical numbers. Next: real model-benchmark data, and item difficulty (arXiv 2612.00540) |
