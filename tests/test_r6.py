@@ -1,4 +1,6 @@
 """R6: item-item residual CF and the mixture-of-peers predictor on peer blocks."""
+import sys
+
 import numpy as np
 import pytest
 
@@ -80,5 +82,6 @@ def test_local_measurement_db_tree(tmp_path, monkeypatch):
     pq.write_table(pa.table({"subject_id": ["s1", "s1", "s2"], "item_id": ["i1", "i2", "i1"], "correct": [1, 0, 1]}),
                    folder / "responses.parquet")
     monkeypatch.setenv("MEASUREMENT_DB_LOCAL", str(tmp_path))
+    monkeypatch.setitem(sys.modules, "huggingface_hub", None)  # a local tree must not need the download library
     rows, notes = real_data.load_measurement_db()
     assert len(rows) == 3 and notes["bench_a"]["columns"] == "subject_id/item_id/correct"

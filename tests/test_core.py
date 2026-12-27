@@ -1,4 +1,4 @@
-"""Pure-Python checks, written without being run."""
+"""Checks of the predictors, the metric and the budget evaluation."""
 import pytest
 
 from ai_score_predictor.baselines import empirical_mean
@@ -7,7 +7,7 @@ from ai_score_predictor.metrics import ALC_WEIGHTS, area_under_learning_curve, b
 from ai_score_predictor.predictor import predict
 from ai_score_predictor.synthetic import make_synthetic_rows
 
-S, I = {"name": "m"}, {"benchmark_id": "b"}
+S, I = {"name": "m"}, {"benchmark_id": "b"}  # noqa: E741
 
 
 def test_beta_binomial_shrinks_toward_half():

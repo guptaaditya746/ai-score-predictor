@@ -7,7 +7,15 @@ name = "ai-score-predictor"
 version = "0.1.0"
 description = "Predict model performance with limited observations"
 requires-python = ">=3.10"
-dependencies = ["kedro>=0.19,<1.0"]
+dependencies = ["kedro>=0.19,<1.0", "numpy>=1.24"]
+
+[project.optional-dependencies]
+# charts for the demo and NOTES.md
+plots = ["matplotlib>=3.7"]
+# the real-data replay (gated download); it was never run on real data
+real = ["pyarrow>=14", "huggingface_hub>=0.20"]
+# everything the tests, the linter and the demo need
+dev = ["pytest>=7", "ruff>=0.5", "pyarrow>=14", "matplotlib>=3.7"]
 
 [tool.kedro]
 package_name = "ai_score_predictor"
@@ -17,3 +25,13 @@ source_dir = "src"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]

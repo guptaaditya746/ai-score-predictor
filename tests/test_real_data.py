@@ -1,7 +1,6 @@
 """CPU checks for the leave-one-benchmark-out replay, on a known-answer IRT world."""
 import numpy as np
 import pyarrow as pa
-import pytest
 
 from ai_score_predictor import real_data as rd
 from ai_score_predictor.synthetic_irt import irt_rows
