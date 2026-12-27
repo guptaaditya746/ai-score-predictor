@@ -1,0 +1,57 @@
+{
+ "warning": "made-up Rasch world, not measurement-db",
+ "benchmarks": 12,
+ "pairs": 360,
+ "methods": {
+  "constant_half": {
+   "alc_brier": 0.25,
+   "vs_empirical_mean": -0.030399144793193052,
+   "ci": [
+    -0.03968393950587134,
+    -0.020716733917340416
+   ],
+   "wins": 11,
+   "counts": true
+  },
+  "empirical_mean": {
+   "alc_brier": 0.28039914479319306,
+   "vs_empirical_mean": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "counts": false
+  },
+  "beta_binomial_m2": {
+   "alc_brier": 0.23802940359511449,
+   "vs_empirical_mean": -0.04236974119807855,
+   "ci": [
+    -0.0462315312254964,
+    -0.038864466460312275
+   ],
+   "wins": 12,
+   "counts": true
+  },
+  "learned_prior": {
+   "alc_brier": 0.22556110845115263,
+   "vs_empirical_mean": -0.054838036342040423,
+   "ci": [
+    -0.06183470857094464,
+    -0.04846926829909381
+   ],
+   "wins": 12,
+   "counts": true
+  },
+  "item_offset": {
+   "alc_brier": 0.17715771608935657,
+   "vs_empirical_mean": -0.1032414287038365,
+   "ci": [
+    -0.1137526484812102,
+    -0.09260050365391202
+   ],
+   "wins": 12,
+   "counts": true
+  }
+ }
+}

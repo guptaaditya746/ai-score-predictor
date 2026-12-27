@@ -1,0 +1,50 @@
+{
+ "factors": {
+  "names": [
+   "Peer mean",
+   "Rank two"
+  ],
+  "mean_alc_brier": [
+   0.22759925000000003,
+   0.22390728798213477
+  ],
+  "gain": 0.0036919620178653156,
+  "low": -0.005060809812599476,
+  "high": 0.012724546555767246,
+  "interval": "98.33%, paired bootstrap",
+  "benchmarks": 100,
+  "context": "Synthetic \u2022 48 peers \u2022 2 latent traits \u2022 64 held-out items"
+ },
+ "design": {
+  "names": [
+   "Random",
+   "D-optimal"
+  ],
+  "mean_alc_brier": [
+   0.22390728798213477,
+   0.20539604305592618
+  ],
+  "gain": 0.018511244926208602,
+  "low": 0.012433750629396516,
+  "high": 0.02470190240647547,
+  "interval": "98.33%, paired bootstrap",
+  "benchmarks": 100,
+  "context": "Synthetic \u2022 48 peers \u2022 2 latent traits \u2022 64 held-out items"
+ },
+ "temper": {
+  "names": [
+   "Plug-in",
+   "Integrated"
+  ],
+  "mean_alc_brier": [
+   0.20243565597053015,
+   0.20198388804510597
+  ],
+  "gain": 0.0004517679254241617,
+  "low": 4.075965231556753e-05,
+  "high": 0.0008696440509634197,
+  "interval": "98.33%, paired bootstrap",
+  "benchmarks": 100,
+  "context": "Synthetic \u2022 Gaussian ability readings, known noise variance"
+ }
+}

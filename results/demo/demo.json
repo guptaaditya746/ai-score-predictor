@@ -1,0 +1,493 @@
+{
+ "warning": "made-up data; says nothing about real AI systems",
+ "seed": 0,
+ "one_system": {
+  "shown": "0111101110110110000110111110010",
+  "unseen_items": 400,
+  "unseen_share_right": 0.745,
+  "steps": [
+   {
+    "answers": 0,
+    "right": 0,
+    "low": 0.02499999999999991,
+    "high": 0.9750000000000001,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.5,
+    "beta_binomial": 0.5,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.25,
+     "beta_binomial": 0.25
+    }
+   },
+   {
+    "answers": 1,
+    "right": 0,
+    "low": 0.012579117093424852,
+    "high": 0.841886116991581,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.0,
+    "beta_binomial": 0.3333333333333333,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.745,
+     "beta_binomial": 0.3594444444444445
+    }
+   },
+   {
+    "answers": 2,
+    "right": 1,
+    "low": 0.0942993240502461,
+    "high": 0.9057006759497539,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.5,
+    "beta_binomial": 0.5,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.25,
+     "beta_binomial": 0.25
+    }
+   },
+   {
+    "answers": 3,
+    "right": 2,
+    "low": 0.19412044968324382,
+    "high": 0.9324140135114569,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6666666666666666,
+    "beta_binomial": 0.6,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.1961111111111111,
+     "beta_binomial": 0.21100000000000002
+    }
+   },
+   {
+    "answers": 4,
+    "right": 3,
+    "low": 0.2835820638819109,
+    "high": 0.9472550494736827,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.75,
+    "beta_binomial": 0.6666666666666666,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.19,
+     "beta_binomial": 0.1961111111111111
+    }
+   },
+   {
+    "answers": 5,
+    "right": 4,
+    "low": 0.358765421002325,
+    "high": 0.956728131707258,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.8,
+    "beta_binomial": 0.7142857142857143,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.193,
+     "beta_binomial": 0.1909183673469388
+    }
+   },
+   {
+    "answers": 6,
+    "right": 4,
+    "low": 0.29042086373734266,
+    "high": 0.901011721557492,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6666666666666666,
+    "beta_binomial": 0.625,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.1961111111111111,
+     "beta_binomial": 0.204375
+    }
+   },
+   {
+    "answers": 7,
+    "right": 5,
+    "low": 0.34914420558717607,
+    "high": 0.9147665858627465,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.7142857142857143,
+    "beta_binomial": 0.6666666666666666,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.1909183673469388,
+     "beta_binomial": 0.1961111111111111
+    }
+   },
+   {
+    "answers": 8,
+    "right": 6,
+    "low": 0.39990642628368755,
+    "high": 0.9251453685803077,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.75,
+    "beta_binomial": 0.7,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.19,
+     "beta_binomial": 0.192
+    }
+   },
+   {
+    "answers": 9,
+    "right": 7,
+    "low": 0.4439045376923585,
+    "high": 0.9332604888222655,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.7777777777777778,
+    "beta_binomial": 0.7272727272727273,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.1910493827160494,
+     "beta_binomial": 0.19028925619834708
+    }
+   },
+   {
+    "answers": 10,
+    "right": 7,
+    "low": 0.3902574404275785,
+    "high": 0.8907365561809022,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.7,
+    "beta_binomial": 0.6666666666666666,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.192,
+     "beta_binomial": 0.1961111111111111
+    }
+   },
+   {
+    "answers": 11,
+    "right": 8,
+    "low": 0.42814153812181077,
+    "high": 0.9007539088504166,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.7272727272727273,
+    "beta_binomial": 0.6923076923076923,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.19028925619834708,
+     "beta_binomial": 0.19275147928994085
+    }
+   },
+   {
+    "answers": 12,
+    "right": 9,
+    "low": 0.4618684607659591,
+    "high": 0.9090796054279031,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.75,
+    "beta_binomial": 0.7142857142857143,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.19,
+     "beta_binomial": 0.1909183673469388
+    }
+   },
+   {
+    "answers": 13,
+    "right": 9,
+    "low": 0.41896474281633855,
+    "high": 0.8724015701408407,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6923076923076923,
+    "beta_binomial": 0.6666666666666666,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.19275147928994085,
+     "beta_binomial": 0.1961111111111111
+    }
+   },
+   {
+    "answers": 14,
+    "right": 10,
+    "low": 0.44899675896302904,
+    "high": 0.8817588966331189,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.7142857142857143,
+    "beta_binomial": 0.6875,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.1909183673469388,
+     "beta_binomial": 0.19328125
+    }
+   },
+   {
+    "answers": 15,
+    "right": 11,
+    "low": 0.4762291801038727,
+    "high": 0.8898300452828827,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.7333333333333333,
+    "beta_binomial": 0.7058823529411765,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.1901111111111111,
+     "beta_binomial": 0.1915051903114187
+    }
+   },
+   {
+    "answers": 16,
+    "right": 11,
+    "low": 0.4404172812456628,
+    "high": 0.8579025168897787,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6875,
+    "beta_binomial": 0.6666666666666666,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.19328125,
+     "beta_binomial": 0.1961111111111111
+    }
+   },
+   {
+    "answers": 17,
+    "right": 11,
+    "low": 0.4099252381720748,
+    "high": 0.827014145210248,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6470588235294118,
+    "beta_binomial": 0.631578947368421,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.19956747404844288,
+     "beta_binomial": 0.20283933518005542
+    }
+   },
+   {
+    "answers": 18,
+    "right": 11,
+    "low": 0.38357792331440566,
+    "high": 0.7974785610228374,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6111111111111112,
+    "beta_binomial": 0.6,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.2079012345679012,
+     "beta_binomial": 0.21100000000000002
+    }
+   },
+   {
+    "answers": 19,
+    "right": 11,
+    "low": 0.3605425873074899,
+    "high": 0.7694221032240756,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.5789473684210527,
+    "beta_binomial": 0.5714285714285714,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.21754847645429362,
+     "beta_binomial": 0.22010204081632653
+    }
+   },
+   {
+    "answers": 20,
+    "right": 12,
+    "low": 0.3843543903786455,
+    "high": 0.7818031431148698,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6,
+    "beta_binomial": 0.5909090909090909,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.21100000000000002,
+     "beta_binomial": 0.21371900826446277
+    }
+   },
+   {
+    "answers": 21,
+    "right": 13,
+    "low": 0.40657666882564625,
+    "high": 0.7929068770028507,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6190476190476191,
+    "beta_binomial": 0.6086956521739131,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.20583900226757368,
+     "beta_binomial": 0.20855387523629487
+    }
+   },
+   {
+    "answers": 22,
+    "right": 13,
+    "low": 0.38541895738885,
+    "high": 0.7680858004617686,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.5909090909090909,
+    "beta_binomial": 0.5833333333333334,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.21371900826446277,
+     "beta_binomial": 0.21611111111111111
+    }
+   },
+   {
+    "answers": 23,
+    "right": 14,
+    "low": 0.40593638400794374,
+    "high": 0.7789030946533217,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6086956521739131,
+    "beta_binomial": 0.6,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.20855387523629487,
+     "beta_binomial": 0.21100000000000002
+    }
+   },
+   {
+    "answers": 24,
+    "right": 15,
+    "low": 0.4252063495538496,
+    "high": 0.7887451935348575,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.625,
+    "beta_binomial": 0.6153846153846154,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.204375,
+     "beta_binomial": 0.2067751479289941
+    }
+   },
+   {
+    "answers": 25,
+    "right": 16,
+    "low": 0.44332807395760954,
+    "high": 0.79773975634498,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.64,
+    "beta_binomial": 0.6296296296296297,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.201,
+     "beta_binomial": 0.20328532235939645
+    }
+   },
+   {
+    "answers": 26,
+    "right": 17,
+    "low": 0.46039271390774283,
+    "high": 0.8059928412848651,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6538461538461539,
+    "beta_binomial": 0.6428571428571429,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.19828402366863906,
+     "beta_binomial": 0.20040816326530614
+    }
+   },
+   {
+    "answers": 27,
+    "right": 18,
+    "low": 0.4764835932903817,
+    "high": 0.8135933399995543,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6666666666666666,
+    "beta_binomial": 0.6551724137931034,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.1961111111111111,
+     "beta_binomial": 0.19804399524375743
+    }
+   },
+   {
+    "answers": 28,
+    "right": 18,
+    "low": 0.4566942723320566,
+    "high": 0.7931313005134926,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6428571428571429,
+    "beta_binomial": 0.6333333333333333,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.20040816326530614,
+     "beta_binomial": 0.20244444444444448
+    }
+   },
+   {
+    "answers": 29,
+    "right": 18,
+    "low": 0.43855984901195777,
+    "high": 0.7734423511714064,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6206896551724138,
+    "beta_binomial": 0.6129032258064516,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.2054280618311534,
+     "beta_binomial": 0.2074245577523413
+    }
+   },
+   {
+    "answers": 30,
+    "right": 19,
+    "low": 0.45369560195063796,
+    "high": 0.7815004015014311,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6333333333333333,
+    "beta_binomial": 0.625,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.20244444444444448,
+     "beta_binomial": 0.204375
+    }
+   },
+   {
+    "answers": 31,
+    "right": 19,
+    "low": 0.43692245509692684,
+    "high": 0.763015899448257,
+    "constant_0.5": 0.5,
+    "empirical_mean": 0.6129032258064516,
+    "beta_binomial": 0.6060606060606061,
+    "brier": {
+     "constant_0.5": 0.25,
+     "empirical_mean": 0.2074245577523413,
+     "beta_binomial": 0.20927915518824608
+    }
+   }
+  ]
+ },
+ "many_systems": {
+  "pairs": 200,
+  "mean_alc_brier": {
+   "constant_0.5": 0.25,
+   "empirical_mean": 0.2812731971196387,
+   "beta_binomial": 0.23656697968023885
+  },
+  "mean_brier_by_budget": {
+   "constant_0.5": {
+    "0": 0.25,
+    "1": 0.25,
+    "3": 0.25,
+    "7": 0.25,
+    "15": 0.25,
+    "31": 0.25
+   },
+   "empirical_mean": {
+    "0": 0.25,
+    "1": 0.4265,
+    "3": 0.28023611111111113,
+    "7": 0.2415688775510204,
+    "15": 0.22422222222222224,
+    "31": 0.2176775494276795
+   },
+   "beta_binomial": {
+    "0": 0.25,
+    "1": 0.25327777777777777,
+    "3": 0.24227500000000002,
+    "7": 0.23152006172839507,
+    "15": 0.22217993079584775,
+    "31": 0.21716425619834712
+   }
+  }
+ }
+}
