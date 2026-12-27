@@ -7,8 +7,6 @@ comparison so the baseline stays a baseline.
 | Idea | Result | Note |
 | --- | --- | --- |
 | Beta-Binomial vs constant 0.5 and empirical mean, synthetic sweep (20 seeds each) | Wins 13-20 of 20 seeds in every size; ALC about 0.233-0.242 vs 0.250 (constant) and 0.27-0.29 (empirical mean) | Synthetic data only; says nothing about real AI systems. The larger the grid, the more often it wins (8x4: 19-20 of 20). |
-| Idea | Result | Note |
-| --- | --- | --- |
 | Beta-Binomial with a prior | Beats the unsmoothed empirical mean on synthetic data | Synthetic only. |
 
 ## Tried: did not work (and why)
@@ -109,3 +107,14 @@ available. Its pre-registered rules stay in `cluster/NEXT_RUN_PLAN.md` (physics 
 protocol. What each run-3 experiment was expected to show, with the basis for each expectation, is in
 [STUDY_CONCLUSION.md](https://github.com/guptaaditya746/physics-through-ai-eyes/blob/main/STUDY_CONCLUSION.md).
 Those are expectations, not results. No result in this repo was produced without running it.
+
+## After the study: a check of our own claims (2026-12-28)
+
+Exact arithmetic and the old sweep only; still no real data. Files are in [results/](../results/README.md).
+
+- **Corrected:** the README said "pooling, not items, drives the gain". The predictor pools nothing across models or
+  benchmarks. More cells only make the average less noisy.
+- **Qualified:** against the constant 0.5, one of the 9 settings (2 x 2, 160 items) has a paired 95% interval that includes zero.
+- **New failure:** for hidden success rates above about 0.90 (or below 0.10) the empirical mean beats m = 2 shrinkage.
+- **Prior strength:** m = 2 was never tuned. Between 0.15 and 0.85, m = 5 would be 0.003 better. For easy benchmarks
+  (0.80 to 1.00), m = 0.5 would be better. The right value depends on the data, so we left m = 2.
