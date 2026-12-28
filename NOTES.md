@@ -361,6 +361,13 @@ Known answers and symmetry. The 95% range is checked against a formula I can sol
 
 </details>
 
+**18. What if the answers of an AI system are not independent?**
+<details><summary>Model answer</summary>
+
+My method treats every answer as a separate coin flip. If questions come in groups, for example five about the same text, the answers inside a group are alike. Then ten answers carry less information than ten coin flips, and the estimate moves too fast away from 50 percent. A simple repair is a stronger pull to the middle. A better one counts groups instead of single answers. I have not tested either on real data.
+
+</details>
+
 ## 7. Interview kit
 
 ```mermaid
@@ -389,7 +396,7 @@ flowchart LR
 **Be ready for these follow-ups**
 - *"So it does not work on real data?"* I do not know yet. I say so on the first page.
 - *"What was your part?"* Say openly that you worked with an AI assistant and adapted the basic predictor. Then explain one decision and its reason.
-- *"Which result surprised you?"* That a constant 50% beats the plain average on this score, and that shrinkage loses on very easy benchmarks.
+- *"Which result surprised you?"* That a constant 50% beats the plain average on my made-up data (on real data, a participant reports 0.237 for the plain average, which is better than 0.25), and that shrinkage loses on very easy benchmarks.
 
 ## 8. Functions to explain line by line
 

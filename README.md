@@ -11,7 +11,7 @@
 
 **TL;DR.** On average, Beta-Binomial shrinkage beats a constant 0.5 and the plain empirical mean in all 9 synthetic
 settings. In one small setting the gain over 0.5 may be luck. In this synthetic world the empirical mean is even worse
-than guessing 0.5. The data is synthetic only: the replay on real competition data is built but was never run.
+than guessing 0.5; on real data it is probably better (another participant reports 0.237, lower is better). Our data is synthetic only: the replay on real competition data is built but was never run.
 
 **Preparing for an interview?** Read [NOTES.md](NOTES.md): every idea with a picture, results, failures, questions
 with answers.
