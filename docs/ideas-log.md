@@ -1,5 +1,33 @@
 # Ideas log (Predictive AI Evaluation)
 
+## To try
+
+Optional extensions to [the synthetic study](../NOTES.md). Keep the original predictor as a frozen baseline. Start with the existing replay path when real response data are available. Label simulations separately.
+
+### 1. Does shrinkage transfer to unseen model families?
+
+Build a replay matrix that holds out entire model families and, separately, entire benchmarks. Compare the empirical mean, fixed m = 2 prior and a hierarchical prior learned only from training cells. Reuse identical revealed items at every budget, including a common cold-start rule at zero.
+
+**Decision.** Require lower Brier ALC than both baselines with paired intervals across held-out groups. Report budgets 0, 1, 3, 7, 15 and 31 separately and isolate very easy and hard benchmarks.
+
+### 2. Can we choose more informative questions under a fixed budget?
+
+Fit item difficulty and discrimination using training systems. Compare uniform sampling, a fixed difficulty-balanced panel and an adaptive policy that selects the next item from current uncertainty. Simulate sequential reveals on unseen systems with no access to unrevealed answers.
+
+**Decision.** Predict the same full benchmark score for every policy. Require lower Brier ALC than both controls on held-out families. Report selection overhead and worst-family performance. Keep this separate from fixed-order competition replay.
+
+### 3. Can predictions carry reliable uncertainty under distribution shift?
+
+Construct predictive intervals from the fixed prior, a hierarchical model and a residual calibration method trained on separate systems. Stress-test correlated item clusters and changing model mix, then evaluate on a later release cohort if available.
+
+**Decision.** Compare empirical coverage and interval width at a proposed 90% target by budget. Prefer the narrowest method meeting coverage within sampling uncertainty. Report undercoverage for extreme scores and any loss in point accuracy.
+
+After each run, record the date, revision, split, compute used, paired scores, uncertainty and artifact link. Move the idea to the matching section below. Keep inconclusive results labelled as such.
+
+## Earlier study
+
+The entries below follow the original timeline. Later results supersede earlier plans.
+
 This repo is the baseline. Ideas go here; improved models should live in a separate
 comparison so the baseline stays a baseline.
 
@@ -14,7 +42,7 @@ comparison so the baseline stays a baseline.
 | --- | --- | --- |
 | Beta-Binomial vs constant 0.5 on one tiny synthetic run (4 pairs, seed 0) | 0.2715 vs 0.2500 (lost) | A single small draw; the 20-seed sweep above shows it usually wins. Lesson: never judge from one seed. |
 
-## To try
+## Earlier proposals
 - Hierarchical Rasch-style shrinkage plus an LLM item-difficulty estimate
   (reported by one participant repo to beat Beta-Binomial locally; verify the source first).
 - A separate cold-start model for budget 0, blended toward observed labels at larger budgets.
