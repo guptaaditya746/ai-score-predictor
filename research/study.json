@@ -1,0 +1,15 @@
+{
+  "project": "ai-score-predictor",
+  "title": "Adaptive evaluation",
+  "parameter": "exploration fraction",
+  "grid": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "metric": "Brier ALC",
+  "direction": "min",
+  "group": "model family",
+  "baseline": "uniform item selection",
+  "candidate": "uncertainty-based selection"
+}
