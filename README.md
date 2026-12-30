@@ -1,10 +1,15 @@
-<h1 align="center">AI Score Predictor</h1>
+# Estimating model performance with few labels
+
+Independent evaluation study. How much should one correct answer change a forecast? This independent simulation compares three estimators under a limited question budget.
+
+**Check a prediction by hand.** With one success in one trial the empirical mean gives 1. The symmetric Beta(1,1) prior in src/ai_score_predictor/predictor.py gives (1 + 1)/(1 + 2) = 2/3. Against a subsequent failure those forecasts incur Brier losses of 1 and 4/9. A constant half incurs 1/4. One outcome cannot select a winner. Across many held-out pairs, group forecasts by probability and compare each bin with its success fraction to check calibration. The aggregate Brier score also rewards discrimination. The nine simulated settings say little about shifts between real task families.
+
+From the repository root, run `python -m pytest -q tests/test_core.py` with the project installed and pytest available. These CPU checks exercise the scoring logic. See the runs below for experiment requirements.
 
 [Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
 
 <p align="center"><i>Predict how often an AI system will answer correctly, after seeing only a few of its answers.</i></p>
 
-<p align="center"><img alt="NeurIPS 2026: PAIEC" src="https://img.shields.io/badge/NeurIPS%202026-PAIEC-4c6ef5"> <img alt="status: concluded" src="https://img.shields.io/badge/status-concluded-lightgrey"> <a href="https://github.com/guptaaditya746/ai-score-predictor/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/guptaaditya746/ai-score-predictor/actions/workflows/ci.yml/badge.svg"></a> <img alt="python: 3.10+" src="https://img.shields.io/badge/python-3.10+-3776ab"></p>
 
 <p align="center"><img src="docs/figures/budget_sweep.png" alt="Brier ALC against items per benchmark for three predictors in three synthetic grids" width="100%"></p>
 
