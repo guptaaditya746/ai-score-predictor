@@ -1,12 +1,12 @@
 # Estimating model performance with few labels
 
-Independent evaluation study. How much should one correct answer change a forecast? This independent simulation compares three estimators under a limited question budget.
+Independent evaluation study. How much should one correct answer change a forecast? This simulation compares three estimators under a limited question budget.
 
 **Check a prediction by hand.** With one success in one trial the empirical mean gives 1. The symmetric Beta(1,1) prior in src/ai_score_predictor/predictor.py gives (1 + 1)/(1 + 2) = 2/3. Against a subsequent failure those forecasts incur Brier losses of 1 and 4/9. A constant half incurs 1/4. One outcome cannot select a winner. Across many held-out pairs, group forecasts by probability and compare each bin with its success fraction to check calibration. The aggregate Brier score also rewards discrimination. The nine simulated settings say little about shifts between real task families.
 
 From the repository root, run `python -m pytest -q tests/test_core.py` with the project installed and pytest available. These CPU checks exercise the scoring logic. See the runs below for experiment requirements.
 
-[Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
+[Scoring tests](tests/test_core.py) · [Experiment notes](NOTES.md) · [Remote runs](research/REMOTE.md)
 
 <p align="center"><i>Predict how often an AI system will answer correctly, after seeing only a few of its answers.</i></p>
 
@@ -19,9 +19,6 @@ From the repository root, run `python -m pytest -q tests/test_core.py` with the 
 **TL;DR.** On average, Beta-Binomial shrinkage beats a constant 0.5 and the plain empirical mean in all 9 synthetic
 settings. In one small setting the gain over 0.5 may be luck. In this synthetic world the empirical mean is even worse
 than guessing 0.5; on real data it is probably better (another participant reports 0.237, lower is better). Our data is synthetic only: the replay on real competition data is built but was never run.
-
-**Preparing for an interview?** Read [NOTES.md](NOTES.md): every idea with a picture, results, failures, questions
-with answers.
 
 ## Results
 
@@ -110,7 +107,7 @@ python scripts/replay_real.py --help      # real-data replay (measurement-db, ga
 ## Layout
 
 ```
-NOTES.md                  interview notes: ideas, results, limits, questions
+NOTES.md                  method notes: ideas, results, limits, questions
 src/ai_score_predictor/   predictor, uncertainty, Brier ALC metric, synthetic and real data
 scripts/                  demo, synthetic sweep, charts, real-data replay
 results/                  saved numbers behind this page (all synthetic)
